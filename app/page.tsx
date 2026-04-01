@@ -1,76 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { EXPLANATIONS } from "./data/explanations";
 
 // Dummy explanation strings for each experience level
-const DUMMY_EXPLANATIONS = {
-  beginner: [
-    "This code declares a variable to store user data.",
-    "The function loops through items in a collection.",
-    "This line imports a module for HTTP requests.",
-    "The component renders a button that responds to clicks.",
-    "This array stores a list of product names.",
-    "The condition checks if a user is logged in.",
-    "This variable holds the current theme color.",
-    "The loop iterates through each element in the list.",
-    "This function validates email addresses.",
-    "The return statement sends data back to the caller.",
-    "This object contains settings for the application.",
-    "The method removes the first item from an array.",
-    "This class represents a user account.",
-    "The filter function creates a new array with matching items.",
-    "This event listener waits for a button click.",
-    "The string concatenation joins two text values.",
-    "This operator checks if two values are equal.",
-    "The variable stores the count of active users.",
-    "This comment explains what the next line does.",
-    "The API endpoint returns user profile information.",
-  ],
-  intermediate: [
-    "This closure captures variables from the outer scope to maintain state persistence.",
-    "The async function uses promises to handle asynchronous operations with proper error handling.",
-    "This higher-order function takes a callback and returns a new function for composition.",
-    "The destructuring assignment extracts specific properties from a complex object structure.",
-    "This middleware intercepts requests before they reach the main handler function.",
-    "The memoization pattern caches expensive computation results to improve performance.",
-    "This spread operator creates a shallow copy of the array with additional elements.",
-    "The optional chaining operator safely accesses nested properties that may be undefined.",
-    "This event delegation technique attaches listeners to parent elements for efficiency.",
-    "The generator function yields values one at a time with lazy evaluation.",
-    "This polymorphic function adapts its behavior based on the input data type.",
-    "The prototype chain enables inheritance of methods from parent objects.",
-    "This dependency injection pattern improves testability and decoupling.",
-    "The debounce function delays execution until a certain time has passed.",
-    "This ternary operator provides conditional logic in a concise format.",
-    "The callback function executes after the promise resolves successfully.",
-    "This try-catch block handles potential runtime exceptions gracefully.",
-    "The computed property allows dynamic object key assignment.",
-    "This observer pattern notifies multiple subscribers of state changes.",
-    "The template literal interpolates variables directly into strings.",
-  ],
-  advanced: [
-    "This implementation uses tree-shaking and dead code elimination to reduce bundle size.",
-    "The currying pattern transforms a function with multiple parameters into nested functions.",
-    "This concurrent rendering optimization prioritizes critical updates over background tasks.",
-    "The monadic composition chains operations while handling context implicitly.",
-    "This transducer pattern abstracts iteration logic independently from data structures.",
-    "The structural sharing pattern maintains immutability while optimizing memory usage.",
-    "This compile-time optimization eliminates dead code paths through static analysis.",
-    "The lens pattern provides composable getters and setters for nested data structures.",
-    "This lazy evaluation strategy defers computation until values are actually needed.",
-    "The covariance and contravariance of type parameters ensures sound subtyping relationships.",
-    "This partial application technique fixes some arguments to create specialized functions.",
-    "The stratified evaluation separates concerns into distinct compilation phases.",
-    "This continuous deployment pipeline automates testing and release management processes.",
-    "The optics library enables powerful data transformation through functional composition.",
-    "This binary search optimization reduces time complexity from O(n) to O(log n).",
-    "The zero-copy serialization technique avoids intermediate buffer allocations.",
-    "This CRDT algorithm enables conflict-free distributed data synchronization.",
-    "The virtual DOM diffing algorithm minimizes DOM mutations through batching.",
-    "This JIT compilation strategy dynamically optimizes hot code paths at runtime.",
-    "The query optimization engine rewrites expensive queries into efficient execution plans.",
-  ],
-};
+const DUMMY_EXPLANATIONS = EXPLANATIONS;
 
 const FEATURES = [
   {
@@ -350,12 +284,12 @@ export default function CodeAix() {
 
               {/* Info Card */}
               <div className="mt-6 pt-4 border-t border-slate-700">
-                <p className="text-xs text-slate-400 space-y-2">
+                <div className="text-xs text-slate-400 space-y-2">
                   <div>
                     🎯 <strong>Pro tip:</strong> Adjust your experience level
                     for different explanation depths.
                   </div>
-                </p>
+                </div>
               </div>
             </div>
           </div>
